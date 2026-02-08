@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Professional Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+        body { background-color: #0f172a; color: white; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
+        .text-emerald { color: #10b981; }
+        .bg-emerald { background-color: #10b981; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .hidden-content { display: none; }
+        
+        /* Mobile menu animatsiyasi */
+        #mobile-menu { transition: transform 0.3s ease-in-out; }
+        /* Animatsiya uchun kichik qo'shimcha */
+    @keyframes bounce-slow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    .animate-bounce-slow {
+        animation: bounce-slow 3s infinite ease-in-out;
+    }
+      /* Hero section uchun animatsiyalar */
+    @keyframes pulse-slow {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 0.7; }
+    }
+    .animate-pulse-slow {
+        animation: pulse-slow 6s infinite ease-in-out;
+    }
+
+    @keyframes fade-in-up {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+        animation: fade-in-up 1s ease-out;
+    }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-[100] glass">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold uppercase tracking-tighter">My<span class="text-emerald">Portfolio</span></div>
+            
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#home" class="hover:text-emerald transition">Asosiy</a>
+                <a href="#about" class="hover:text-emerald transition">Men haqimda</a>
+                <a href="#services" class="hover:text-emerald transition">Xizmatlar</a>
+                <a href="#portfolio" class="hover:text-emerald transition">Portfolio</a>
+                <a href="#contact" class="hover:text-emerald transition">Aloqa</a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-2xl text-emerald">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 flex flex-col items-center justify-center space-y-8 text-2xl uppercase font-bold -translate-y-full md:hidden">
+            <button id="close-btn" class="absolute top-6 right-6 text-3xl text-emerald">&times;</button>
+            <a href="#home" onclick="toggleMenu()">Asosiy</a>
+            <a href="#about" onclick="toggleMenu()">Men haqimda</a>
+            <a href="#services" onclick="toggleMenu()">Xizmatlar</a>
+            <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+            <a href="#contact" onclick="toggleMenu()">Aloqa</a>
+        </div>
+    </nav>
+
+
+        <section id="home" class="min-h-screen flex items-center pt-20 px-6 bg-[#0f172a] relative overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <div class="absolute -top-10 -left-10 w-48 h-48 bg-emerald/10 rounded-full blur-3xl opacity-50 animate-pulse-slow"></div>
+        <div class="absolute top-1/2 left-1/4 w-32 h-32 bg-emerald/15 rounded-xl blur-3xl opacity-50 rotate-45 animate-pulse-slow delay-500"></div>
+        <div class="absolute bottom-10 right-10 w-64 h-64 bg-emerald/10 rounded-full blur-3xl opacity-50 animate-pulse-slow delay-1000"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+        <div class="text-center lg:text-left order-2 lg:order-1">
+            <h5 class="text-emerald font-semibold mb-4 italic text-lg"> Sadullayeva Maftuna </h5>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold mb-6 leading-tight uppercase">UI & UX <span class="text-emerald">Designer.</span></h1>
+            <p class="text-gray-400 mb-8 max-w-md mx-auto lg:mx-0 text-lg">
+                Men foydalanuvchiga qulay va estetik jihatdan yoqimli raqamli tajribalarni yaratishga ixtisoslashganman.
+            </p>
+            <div class="flex justify-center lg:justify-start flex-wrap gap-4">
+                <a href="#portfolio" class="bg-emerald px-10 py-4 rounded-xl font-bold text-black hover:bg-emerald/80 transition shadow-lg shadow-emerald/20 uppercase text-sm">
+                    PORTFILIOMI KORISH
+                </a>
+                <a href="#contact" class="border border-white/20 text-white font-bold py-4 px-10 rounded-xl hover:bg-white/10 transition uppercase text-sm">
+                    BOGLANISH
+                </a>
+            </div>
+        </div>
+        
+        <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end">
+            <div class="w-[280px] h-[350px] md:w-[380px] md:h-[480px] relative">
+                <div class="absolute inset-0 bg-emerald/20 rounded-[50px] md:rounded-[80px] blur-2xl z-10 animate-fade-in-up"></div>
+                <div class="absolute inset-0 bg-gray-800 rounded-[50px] md:rounded-[80px] overflow-hidden border-4 border-emerald/50 z-20">
+                    <img src="hhhh.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700" alt="UI & UX Designer">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+   <section id="about" class="py-24 px-6 bg-[#0f172a] overflow-hidden">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+        
+        <div class="relative flex justify-center items-center">
+            
+            <div class="absolute w-[300px] h-[300px] md:w-[450px] md:h-[450px] bg-emerald/20 rounded-full blur-3xl"></div>
+            
+            <div class="relative z-10 w-[280px] h-[350px] md:w-[380px] md:h-[480px]">
+                <div class="absolute inset-0 border-[15px] border-emerald rounded-[60px] md:rounded-[100px] rotate-6 opacity-20"></div>
+                
+                <div class="absolute inset-0 bg-gray-800 rounded-[50px] md:rounded-[80px] overflow-hidden border-4 border-emerald/50 z-20">
+                    <img src="photo_2026-02-08_15-37-41.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700" alt="About Me">
+                </div>
+
+                <div class="absolute -top-6 -right-10 z-30 bg-[#1e293b] p-4 rounded-2xl border border-white/10 shadow-2xl animate-bounce-slow">
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl md:text-3xl font-bold text-emerald">16+</span>
+                        <span class="text-[10px] uppercase text-gray-400 font-semibold tracking-tighter text-center">Yillik Tajriba</span>
+                    </div>
+                </div>
+
+                <div class="absolute top-1/2 -left-12 z-30 bg-[#1e293b] p-4 rounded-2xl border border-white/10 shadow-2xl">
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl md:text-3xl font-bold text-emerald">215+</span>
+                        <span class="text-[10px] uppercase text-gray-400 font-semibold tracking-tighter text-center">Bitirilgan Loyiha</span>
+                    </div>
+                </div>
+
+                <div class="absolute -bottom-6 right-0 z-30 bg-[#1e293b] p-4 rounded-2xl border border-white/10 shadow-2xl">
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl md:text-3xl font-bold text-emerald">97+</span>
+                        <span class="text-[10px] uppercase text-gray-400 font-semibold tracking-tighter text-center">Mamnun Mijoz</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="z-10">
+            <h5 class="text-emerald font-bold mb-4 uppercase tracking-[0.3em] text-sm">Salom, Men UX dizaynerman</h5>
+            <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight">men haqimda</h2>
+            <h4 class="text-xl text-white font-semibold mb-6">Mehnatsevarlik va matonat hikoyasi.</h4>
+            <p>Men foydalanuvchiga qulay va estetik jihatdan yoqimli raqamli tajribalarni yaratishga ixtisoslashganman.</p>
+        
+
+            <div class="flex flex-wrap gap-4">
+                <a href="#portfolio" class="bg-emerald text-black font-bold py-4 px-10 rounded-xl hover:bg-emerald/80 transition shadow-lg shadow-emerald/20 uppercase text-sm">
+                    Ishlarim
+                </a>
+                <a href="CV_manzili.pdf" class="border border-white/20 text-white font-bold py-4 px-10 rounded-xl hover:bg-white/10 transition uppercase text-sm">
+                    CV Yuklash
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="services" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-center text-3xl font-bold mb-12 uppercase">Xizmatlar</h2>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-3xl group hover:border-emerald transition">
+                    <i class="fa-solid fa-wand-magic-sparkles text-3xl text-emerald mb-4"></i>
+                    <h3 class="text-xl font-bold mb-4 uppercase">UI/UX Dizayn</h3>
+                    <button onclick="toggleExp('exp1')" class="text-emerald text-sm font-bold uppercase tracking-widest">Batafsil +</button>
+                    <div id="exp1" class="hidden-content mt-4 text-gray-400 text-sm italic">Figma, UX Research va Prototyping bo'yicha 3 yillik tajriba.</div>
+                </div>
+                <div class="bg-emerald p-8 rounded-3xl text-black">
+                    <i class="fa-solid fa-code text-3xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-4 uppercase">Web Dev</h3>
+                    <button onclick="toggleExp('exp2')" class="font-bold border-b border-black text-sm uppercase tracking-widest">Batafsil +</button>
+                    <div id="exp2" class="hidden-content mt-4 text-black/70 text-sm font-medium italic">HTML, CSS, JS va Tailwind CSS bo'yicha professional xizmat.</div>
+                </div>
+
+                 <div class="glass p-10 rounded-3xl hover:border-emerald transition duration-300">
+                    <i class="fa-solid fa-pen-nib text-4xl text-emerald mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Graphic Design</h3>
+                    <p class="text-gray-400 mb-6 text-sm">Brending, logo dizayni va ijtimoiy tarmoqlar uchun vizual kontentlar.</p>
+                    <button onclick="toggleExperience('exp3')" class="text-emerald font-bold flex items-center group">
+                        BATAFSIL <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                    </button>
+                    <div id="exp3" class="hidden-content mt-6 p-4 border-t border-emerald/20 text-gray-300 text-sm italic">
+                        * Adobe Photoshop & Illustrator <br>
+                        * Brend identifikatsiyasi <br>
+                        * Poligrafiya dizayni
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-[#050810] border-y border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center md:justify-around gap-8 md:gap-4 opacity-30 grayscale">
+            <span class="font-black italic">APPLE</span>
+            <span class="font-black italic text-emerald">GOOGLE</span>
+            <span class="font-black italic">FIGMA</span>
+            <span class="font-black italic text-emerald">ADOBE</span>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 uppercase italic">Portfolio</h2>
+            <div class="swiper portfolioSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide h-64 md:h-80 bg-gray-800 rounded-2xl flex items-center justify-center font-bold glass">Loyiha 1</div>
+                    <div class="swiper-slide h-64 md:h-80 bg-gray-700 rounded-2xl flex items-center justify-center font-bold glass">Loyiha 2</div>
+                </div>
+                <div class="swiper-pagination mt-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-[#050810] pt-16 pb-10 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
+            <div>
+                <h2 class="text-3xl font-bold mb-4 uppercase"><span class="text-emerald text-4xl">Bog'lanish</span></h2>
+                <div class="space-y-4 text-sm md:text-base">
+                    <a href="tel:+998901234567" class="flex items-center space-x-4 hover:text-emerald transition"><i class="fa-solid fa-phone text-emerald"></i><span>+998 90 123 45 67</span></a>
+                    <a href="mailto:info@example.com" class="flex items-center space-x-4 hover:text-emerald transition"><i class="fa-solid fa-envelope text-emerald"></i><span>info@example.com</span></a>
+                </div>
+            </div>
+            <div class="flex md:justify-end space-x-4">
+                <a href="#" class="w-12 h-12 glass flex items-center justify-center rounded-xl text-xl hover:bg-emerald hover:text-black transition"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="w-12 h-12 glass flex items-center justify-center rounded-xl text-xl hover:bg-emerald hover:text-black transition"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <p class="text-center text-gray-600 text-[10px] mt-16">&copy; 2026 My Portfolio. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Hamburger Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('-translate-y-full');
+            mobileMenu.classList.toggle('translate-y-0');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+
+        // Swiper
+        new Swiper(".portfolioSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: { 768: { slidesPerView: 2 } }
+        });
+
+        // Toggle Experience
+        function toggleExp(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === "block") ? "none" : "block";
+        }
+    </script>
+</body>
+</html>
